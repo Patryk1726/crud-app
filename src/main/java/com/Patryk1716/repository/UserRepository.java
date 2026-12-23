@@ -25,7 +25,12 @@ public class UserRepository {
                 .findFirst();
     }
 
-    public User update(Long id) {
-
+    public List<User> findAll() {
+        return List.copyOf(users);
     }
+
+    public void delete(User user) {
+        users.remove(user);
+    }
+
 }

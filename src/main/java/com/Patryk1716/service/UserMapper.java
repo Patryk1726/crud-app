@@ -9,11 +9,11 @@ import org.springframework.stereotype.Component;
 @Component
 public class UserMapper {
 
-    public UserResponse toResponse(User user){
+    public static UserResponse toResponse(User user){
         return new UserResponse(user.getEmail(), user.getUsername());
     }
 
-    public User toEntity(UserRequest request){
+    public static User toEntity(UserRequest request){
         User user = new User();
         user.setEmail(request.getEmail());
         user.setUsername(request.getUsername());
