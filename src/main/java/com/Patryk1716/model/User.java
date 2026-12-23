@@ -13,7 +13,7 @@ public class User {
     private String username;
     private String password;
 
-    public void update(User user){
+    public void update(User user) {
         this.setUsername(user.getUsername());
         this.setEmail(user.getEmail());
         this.setPassword(user.getPassword());

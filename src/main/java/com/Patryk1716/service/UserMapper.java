@@ -3,22 +3,17 @@ package com.Patryk1716.service;
 import com.Patryk1716.dto.UserRequest;
 import com.Patryk1716.dto.UserResponse;
 import com.Patryk1716.model.User;
-import lombok.extern.apachecommons.CommonsLog;
-import org.springframework.stereotype.Component;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 
-@Component
-public class UserMapper {
+@Mapper(componentModel = "spring")
+public interface UserMapper {
+    @Mapping(source = "email", target = "email")
+    @Mapping(source = "username", target = "username")
+    @Mapping(source = "password", target = "password")
+    User toEntity(UserRequest request);
 
-    public static UserResponse toResponse(User user){
-        return new UserResponse(user.getEmail(), user.getUsername());
-    }
-
-    public static User toEntity(UserRequest request){
-        User user = new User();
-        user.setEmail(request.getEmail());
-        user.setUsername(request.getUsername());
-        user.setPassword(request.getPassword());
-        return user;
-    }
-
+    @Mapping(source = "email", target = "email")
+    @Mapping(source = "username", target = "username")
+    UserResponse toResponse(User user);
 }

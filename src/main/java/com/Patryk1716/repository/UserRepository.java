@@ -11,7 +11,7 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class UserRepository {
     private final List<User> users;
-    private Long counter = new Long(0L);
+    private Long counter = new Long(1L);
 
     public User save(User user) {
         user.setId(counter++);
