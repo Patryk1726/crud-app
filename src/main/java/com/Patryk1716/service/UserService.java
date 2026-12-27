@@ -18,14 +18,14 @@ public class UserService {
     private final UserRepository repository;
 
     public UserResponse create(UserRequest request) {
-        User user = mapper.toEntity(request);
-        repository.save(user);
-        UserResponse response = mapper.toResponse(user);
-        return response;
+        User req = mapper.toEntity(request);
+        User user = repository.save(req);
+        return mapper.toResponse(user);
     }
 
     public UserResponse findOne(Long id) {
-        User user = repository.findOne(id).orElseThrow(() -> new UserNotFoundException("User not found."));
+        User user = repository.findOne(id)
+                .orElseThrow(() -> new UserNotFoundException("User not found."));
         return mapper.toResponse(user);
     }
 
@@ -48,7 +48,8 @@ public class UserService {
     }
 
     private User getOne(Long id) {
-        return repository.findOne(id).orElseThrow(() -> new UserNotFoundException("User not found."));
+        return repository.findOne(id)
+                .orElseThrow(() -> new UserNotFoundException("User not found."));
     }
 
 }
