@@ -6,15 +6,16 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.concurrent.atomic.AtomicLong;
 
 @Repository
 @RequiredArgsConstructor
 public class UserRepository {
     private final List<User> users;
-    private Long counter = new Long(0L);
+    private AtomicLong counter = new AtomicLong(1);
 
     public User save(User user) {
-        user.setId(counter++);
+        user.setId(counter.getAndIncrement());
         users.add(user);
         return user;
     }

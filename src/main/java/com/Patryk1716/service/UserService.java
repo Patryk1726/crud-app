@@ -24,7 +24,8 @@ public class UserService {
     }
 
     public UserResponse findOne(Long id) {
-        User user = repository.findOne(id).orElseThrow(() -> new UserNotFoundException("User not found."));
+        User user = repository.findOne(id)
+                .orElseThrow(() -> new UserNotFoundException("User not found."));
         return UserMapper.toResponse(user);
     }
 
