@@ -1,6 +1,6 @@
 package com.Patryk1716.service;
 
-import com.Patryk1716.dto.UserRequest;
+import com.Patryk1716.dto.CreateUserRequest;
 import com.Patryk1716.dto.UserResponse;
 import com.Patryk1716.error.UserNotFoundException;
 import com.Patryk1716.model.User;
@@ -14,19 +14,18 @@ import java.util.List;
 @RequiredArgsConstructor
 public class UserService {
 
-    private final UserMapper mapper;
     private final UserRepository repository;
 
-    public UserResponse create(UserRequest request) {
-        User user = mapper.toEntity(request);
+    public UserResponse create(CreateUserRequest request) {
+        User user = UserMapper.toEntity(request);
         repository.save(user);
-        UserResponse response = mapper.toResponse(user);
+        UserResponse response = UserMapper.toResponse(user);
         return response;
     }
 
     public UserResponse findOne(Long id) {
         User user = repository.findOne(id).orElseThrow(() -> new UserNotFoundException("User not found."));
-        return mapper.toResponse(user);
+        return UserMapper.toResponse(user);
     }
 
     public List<UserResponse> findAll(){
@@ -35,11 +34,11 @@ public class UserService {
                 .toList();
     }
 
-    public UserResponse update(Long id, UserRequest request) {
+    public UserResponse update(Long id, CreateUserRequest request) {
         User existing = getOne(id);
-        User req = mapper.toEntity(request);
+        User req = UserMapper.toEntity(request);
         existing.update(req);
-        return mapper.toResponse(existing);
+        return UserMapper.toResponse(existing);
     }
 
     public void delete(Long id) {
@@ -48,7 +47,8 @@ public class UserService {
     }
 
     private User getOne(Long id) {
-        return repository.findOne(id).orElseThrow(() -> new UserNotFoundException("User not found."));
+        return repository.findOne(id)
+                .orElseThrow(() -> new UserNotFoundException("User not found."));
     }
 
 }

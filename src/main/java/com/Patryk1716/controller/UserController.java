@@ -1,6 +1,6 @@
 package com.Patryk1716.controller;
 
-import com.Patryk1716.dto.UserRequest;
+import com.Patryk1716.dto.CreateUserRequest;
 import com.Patryk1716.dto.UserResponse;
 import com.Patryk1716.service.UserService;
 import lombok.RequiredArgsConstructor;
@@ -18,12 +18,12 @@ public class UserController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public UserResponse create(@RequestBody UserRequest request) {
+    public UserResponse create(@RequestBody CreateUserRequest request) {
         return userService.create(request);
     }
 
     @GetMapping("/{id}")
-    public UserResponse findOne(@PathVariable Long id) {
+    public UserResponse find(@PathVariable Long id) {
         return userService.findOne(id);
     }
 
@@ -33,7 +33,7 @@ public class UserController {
     }
 
     @PutMapping("/{id}")
-    public UserResponse update(@PathVariable Long id, @RequestBody UserRequest request) {
+    public UserResponse update(@PathVariable Long id, @RequestBody CreateUserRequest request) {
         return userService.update(id, request);
     }
 

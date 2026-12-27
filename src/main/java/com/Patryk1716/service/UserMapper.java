@@ -1,19 +1,19 @@
 package com.Patryk1716.service;
 
-import com.Patryk1716.dto.UserRequest;
+import com.Patryk1716.dto.CreateUserRequest;
 import com.Patryk1716.dto.UserResponse;
 import com.Patryk1716.model.User;
-import lombok.extern.apachecommons.CommonsLog;
-import org.springframework.stereotype.Component;
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 
-@Component
-public class UserMapper {
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
+public final class UserMapper {
 
     public static UserResponse toResponse(User user){
         return new UserResponse(user.getEmail(), user.getUsername());
     }
 
-    public static User toEntity(UserRequest request){
+    public static User toEntity(CreateUserRequest request){
         User user = new User();
         user.setEmail(request.getEmail());
         user.setUsername(request.getUsername());
